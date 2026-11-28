@@ -40,14 +40,14 @@ I'm a Computer Science graduate (FAST-NUCES, 2024) with 4+ years of combined exp
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/taskflow-nexus-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/taskflow-nexus-light.svg">
-  <img src="assets/projects/taskflow-nexus-light.svg" width="100%" alt="TaskFlow Nexus, software engineering, functional demonstration. Full-stack task and project manager with a FastAPI REST API and React dashboard. 17 REST endpoints, 48 automated API tests, CI on every push.">
+  <img src="assets/projects/taskflow-nexus-light.svg" width="100%" alt="TaskFlow Nexus, software engineering, functional demonstration. Full-stack task and project manager with a FastAPI REST API and React dashboard. 17 REST endpoints, 53 automated tests, runs on SQLite or PostgreSQL.">
 </picture>
 </a>
 
 **Problem:** small teams need one place to track users, projects and tasks with clear status and priority.\
-**Approach:** FastAPI routers over a CRUD service layer, Pydantic request and response schemas, SQLAlchemy 2 models on SQLite, and a React 19 + TypeScript dashboard.\
-**Delivered:** create, update, filter and soft-delete flows across 17 endpoints; 48 pytest API tests on an isolated in-memory database; GitHub Actions CI for the API tests and the front-end build; a README with screenshots, architecture and ER diagrams and a full endpoint table.\
-**Next milestone:** Alembic migrations, a PostgreSQL option and authentication. · [Repository](https://github.com/s4ql4ind43m0n/taskflow-nexus)
+**Approach:** FastAPI routers over a CRUD service layer, Pydantic request and response schemas, SQLAlchemy 2 models with Alembic migrations on SQLite or PostgreSQL, and a React 19 + TypeScript dashboard.\
+**Delivered:** create, update, filter and soft-delete flows across 17 endpoints; 53 pytest tests that run on both SQLite and PostgreSQL, including migration checks; a Docker Compose stack (PostgreSQL 17 + API); CI with four jobs (SQLite, PostgreSQL, Compose smoke test, front-end build); a README with screenshots, architecture and ER diagrams and a full endpoint table.\
+**Next milestone:** token-based authentication and per-user data access. · [Repository](https://github.com/s4ql4ind43m0n/taskflow-nexus)
 
 <a href="https://github.com/s4ql4ind43m0n/wordpress-ecs">
 <picture>
@@ -99,7 +99,7 @@ I'm a Computer Science graduate (FAST-NUCES, 2024) with 4+ years of combined exp
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/taskflow-architecture-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/taskflow-architecture-light.svg">
-  <img src="assets/diagrams/taskflow-architecture-light.svg" width="100%" alt="TaskFlow Nexus architecture as implemented. A React, Vite, TypeScript and Tailwind client calls FastAPI routers for users, projects and tasks, which use Pydantic schemas and a CRUD service layer over SQLAlchemy 2 and SQLite.">
+  <img src="assets/diagrams/taskflow-architecture-light.svg" width="100%" alt="TaskFlow Nexus architecture as implemented. A React, Vite, TypeScript and Tailwind client calls FastAPI routers for users, projects and tasks, which use Pydantic schemas and a CRUD service layer over SQLAlchemy 2 on SQLite or PostgreSQL, with Alembic migrations. Tested in CI on both databases.">
 </picture>
 
 ## Current work
@@ -126,7 +126,8 @@ Commercial work is described at the level the public websites show. Client sourc
 - [x] FastAPI REST API (17 endpoints), SQLAlchemy models, React dashboard
 - [x] pytest + TestClient suite (48 tests) and a GitHub Actions CI badge
 - [x] ERD, architecture diagram and API table in the README
-- [ ] Alembic migrations and a PostgreSQL option via Docker Compose
+- [x] Alembic migrations and a PostgreSQL option via Docker Compose, tested in CI
+- [ ] Authentication and per-user data access
 - [x] Screenshots in the README
 
 **Mercury Data Platform** · Functional demonstration
@@ -170,7 +171,7 @@ Commercial work is described at the level the public websites show. Client sourc
 - **4+ years** of combined experience across software, web, digital product, technical pre-sales and BI
 - **$100K+** in software contract value and **20+** closed development deals I supported with discovery calls, technical demos and client-specific proofs of concept (Phaedra Solutions)
 - **13-table star schema** (9 dimensions, 4 facts) for the Mercury pricing warehouse, loaded end to end from synthetic sources and checked by 208 data-quality tests
-- **17-endpoint REST API** with a typed React client and 48 automated API tests in TaskFlow Nexus
+- **17-endpoint REST API** with a typed React client in TaskFlow Nexus, tested on SQLite and PostgreSQL with Alembic migrations
 - **Keyless CI/CD**: GitHub Actions to AWS ECS through OIDC, documented end to end
 
 ## Credentials
