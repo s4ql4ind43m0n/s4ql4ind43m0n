@@ -40,14 +40,14 @@ I'm a Computer Science graduate (FAST-NUCES, 2024) with 4+ years of combined exp
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/taskflow-nexus-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/taskflow-nexus-light.svg">
-  <img src="assets/projects/taskflow-nexus-light.svg" width="100%" alt="TaskFlow Nexus, software engineering, functional demonstration. Full-stack task and project manager with a FastAPI REST API and React dashboard. 17 REST endpoints over 3 resources using SQLAlchemy.">
+  <img src="assets/projects/taskflow-nexus-light.svg" width="100%" alt="TaskFlow Nexus, software engineering, functional demonstration. Full-stack task and project manager with a FastAPI REST API and React dashboard. 17 REST endpoints, 48 automated API tests, CI on every push.">
 </picture>
 </a>
 
 **Problem:** small teams need one place to track users, projects and tasks with clear status and priority.\
 **Approach:** FastAPI routers over a CRUD service layer, Pydantic request and response schemas, SQLAlchemy 2 models on SQLite, and a React 19 + TypeScript dashboard.\
-**Delivered:** create, update, filter and soft-delete flows across 17 endpoints; generated OpenAPI docs.\
-**Next milestone:** automated API tests, Alembic migrations and a PostgreSQL option. · [Repository](https://github.com/s4ql4ind43m0n/taskflow-nexus)
+**Delivered:** create, update, filter and soft-delete flows across 17 endpoints; 48 pytest API tests on an isolated in-memory database; GitHub Actions CI for the API tests and the front-end build; a README with architecture and ER diagrams and a full endpoint table.\
+**Next milestone:** Alembic migrations, a PostgreSQL option and authentication. · [Repository](https://github.com/s4ql4ind43m0n/taskflow-nexus)
 
 <a href="https://github.com/s4ql4ind43m0n/wordpress-ecs">
 <picture>
@@ -66,14 +66,14 @@ I'm a Computer Science graduate (FAST-NUCES, 2024) with 4+ years of combined exp
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/projects/mercury-data-platform-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects/mercury-data-platform-light.svg">
-  <img src="assets/projects/mercury-data-platform-light.svg" width="100%" alt="Mercury Data Platform, data engineering, architecture defined. Pricing-intelligence warehouse with a layered SQL architecture on DuckDB. Star schema with 9 dimensions and 4 facts, 3 architecture decision records and a data dictionary.">
+  <img src="assets/projects/mercury-data-platform-light.svg" width="100%" alt="Mercury Data Platform, data engineering, functional demonstration. Pricing-intelligence warehouse on DuckDB that runs end to end on synthetic data. Star schema with 9 dimensions and 4 facts, 5 analytics views and 208 data-quality tests.">
 </picture>
 </a>
 
 **Problem:** pricing decisions need sales, returns, inventory and competitor prices in one trusted model.\
-**Approach:** raw, staging, warehouse and analytics layers in SQL on DuckDB, with Python only for orchestration.\
-**Delivered:** warehouse DDL (9 dimensions, 4 fact tables), architecture decision records, data dictionary and business-problem brief.\
-**Next milestone:** synthetic source data, staging transforms and data-quality tests. · [Repository](https://github.com/s4ql4ind43m0n/mercury-data-platform)
+**Approach:** raw, staging, warehouse and analytics layers in SQL on DuckDB, with Python only for data generation, orchestration and tests.\
+**Delivered:** a deterministic synthetic ERP and price-feed generator with realistic source defects, 13 staging models, loads into the star schema (9 dimensions, 4 facts), 5 analytics views (margin, competitor price gap, promotions, reorder alerts) and 208 pytest data-quality checks, all run by `make all` and in CI.\
+**Next milestone:** price history (type 2 product dimension), incremental loads and a dbt version. · [Repository](https://github.com/s4ql4ind43m0n/mercury-data-platform)
 
 <a href="https://github.com/s4ql4ind43m0n/digital-product-engineering-case-studies/tree/main/edifier-pakistan">
 <picture>
@@ -124,20 +124,22 @@ Commercial work is described at the level the public websites show. Client sourc
 
 **TaskFlow Nexus** · Functional demonstration
 - [x] FastAPI REST API (17 endpoints), SQLAlchemy models, React dashboard
-- [ ] pytest + TestClient suite and a GitHub Actions CI badge
+- [x] pytest + TestClient suite (48 tests) and a GitHub Actions CI badge
+- [x] ERD, architecture diagram and API table in the README
 - [ ] Alembic migrations and a PostgreSQL option via Docker Compose
-- [ ] Screenshots, ERD and API table in the README
+- [ ] Screenshots in the README
 
-**Mercury Data Platform** · Architecture defined
+**Mercury Data Platform** · Functional demonstration
 - [x] Star schema DDL (9 dimensions, 4 facts), ADRs, data dictionary
-- [ ] Push the synthetic data generator
-- [ ] Staging and warehouse SQL transforms, data-quality tests
-- [ ] Sample analytical queries and a small dashboard
+- [x] Synthetic data generator
+- [x] Staging and warehouse SQL transforms, 208 data-quality tests, CI
+- [x] Analytics views and sample queries with real output
+- [ ] Price history, incremental loads and a small dashboard
 
 **WordPress on AWS ECS** · Staging, documented
 - [x] OIDC deploy workflow, ARM64 Fargate stack, five ops documents
-- [ ] Merge the identifier-redaction pull request
-- [ ] Architecture diagram image in the README
+- [ ] Merge the identifier-redaction pull request (open, awaiting review)
+- [ ] Architecture diagram in the README (pull request open, awaiting review)
 
 **ClickHouse e-commerce warehouse** · Architecture defined
 - [x] Requirements, KPIs, dimensional model, Bronze/Silver/Gold design
@@ -167,8 +169,8 @@ Commercial work is described at the level the public websites show. Client sourc
 
 - **4+ years** of combined experience across software, web, digital product, technical pre-sales and BI
 - **$100K+** in software contract value and **20+** closed development deals I supported with discovery calls, technical demos and client-specific proofs of concept (Phaedra Solutions)
-- **13-table star schema** (9 dimensions, 4 facts) designed for the Mercury pricing warehouse
-- **17-endpoint REST API** with a typed React client in TaskFlow Nexus
+- **13-table star schema** (9 dimensions, 4 facts) for the Mercury pricing warehouse, loaded end to end from synthetic sources and checked by 208 data-quality tests
+- **17-endpoint REST API** with a typed React client and 48 automated API tests in TaskFlow Nexus
 - **Keyless CI/CD**: GitHub Actions to AWS ECS through OIDC, documented end to end
 
 ## Credentials
