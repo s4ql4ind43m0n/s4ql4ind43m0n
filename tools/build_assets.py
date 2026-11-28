@@ -473,7 +473,7 @@ def stack(mode, w=W):
 PROJECTS = {
     "taskflow-nexus": dict(acc="software", cat="SOFTWARE ENGINEERING", title="TaskFlow Nexus",
                            line="Full-stack task and project manager: FastAPI REST API with a React dashboard.",
-                           facts=["17 REST endpoints", "3 resources", "SQLAlchemy ORM"],
+                           facts=["17 REST endpoints", "48 API tests", "CI on every push"],
                            logos=[("python", "Python"), ("fastapi", "FastAPI"), ("sqlalchemy", "SQLAlchemy"), ("pydantic", "Pydantic"), ("sqlite", "SQLite"), ("react", "React"), ("typescript", "TypeScript")],
                            status="FUNCTIONAL DEMONSTRATION", motif="layers"),
     "wordpress-ecs": dict(acc="devops", cat="DEVOPS & CLOUD", title="WordPress on AWS ECS Fargate",
@@ -482,10 +482,10 @@ PROJECTS = {
                           logos=[("aws", "AWS"), ("docker", "Docker"), ("actions", "GitHub Actions"), ("linux", "Linux"), ("wordpress", "WordPress"), ("mysql", "MySQL")],
                           status="STAGING · DOCUMENTED", motif="containers"),
     "mercury-data-platform": dict(acc="data", cat="DATA ENGINEERING", title="Mercury Data Platform",
-                                  line="Pricing-intelligence warehouse: layered SQL architecture on DuckDB.",
-                                  facts=["Star schema: 9 dims, 4 facts", "3 ADRs", "Data dictionary"],
-                                  logos=[("duckdb", "DuckDB"), ("sql", "SQL"), ("python", "Python")],
-                                  status="ARCHITECTURE DEFINED", motif="medallion"),
+                                  line="Pricing-intelligence warehouse on DuckDB, runnable end to end.",
+                                  facts=["Star schema: 9 dims, 4 facts", "5 analytics views", "208 data-quality tests"],
+                                  logos=[("duckdb", "DuckDB"), ("sql", "SQL"), ("python", "Python"), ("pandas", "pandas"), ("actions", "GitHub Actions")],
+                                  status="FUNCTIONAL DEMONSTRATION", motif="medallion"),
     "digital-product-engineering-case-studies": dict(acc="product", cat="DIGITAL PRODUCT ENGINEERING", title="Edifier Pakistan Storefront",
                           line="Shopify storefront modernisation for edifier.pk, delivered in reviewed iterations.",
                           facts=["Live since 27 Nov 2026", "Dev themes only", "6 test widths"],
@@ -514,7 +514,7 @@ def motif(kind, x, y, t, c):
             o.append(f'<rect x="{x + 10}" y="{yy}" width="130" height="21" rx="5" fill="{c}" opacity=".14"/>')
             o.append(text(lab, x + 75, yy + 14.5, 10.5, t["text"], "mono500", "middle"))
     elif kind == "medallion":
-        cols = [("raw", t["faint"]), ("staging", t["muted"]), ("warehouse", t["blue"]), ("marts", t["gold"])]
+        cols = [("raw", t["faint"]), ("staging", t["muted"]), ("warehouse", t["blue"]), ("analytics", t["gold"])]
         for i, (lab, cc) in enumerate(cols):
             yy = y + i * 29
             w = 150 - i * 0
