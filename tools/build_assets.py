@@ -473,8 +473,8 @@ def stack(mode, w=W):
 PROJECTS = {
     "taskflow-nexus": dict(acc="software", cat="SOFTWARE ENGINEERING", title="TaskFlow Nexus",
                            line="Full-stack task and project manager: FastAPI REST API with a React dashboard.",
-                           facts=["17 REST endpoints", "48 API tests", "CI on every push"],
-                           logos=[("python", "Python"), ("fastapi", "FastAPI"), ("sqlalchemy", "SQLAlchemy"), ("pydantic", "Pydantic"), ("sqlite", "SQLite"), ("react", "React"), ("typescript", "TypeScript")],
+                           facts=["17 REST endpoints", "53 automated tests", "SQLite + PostgreSQL"],
+                           logos=[("python", "Python"), ("fastapi", "FastAPI"), ("sqlalchemy", "SQLAlchemy"), ("postgresql", "PostgreSQL"), ("docker", "Docker"), ("react", "React"), ("typescript", "TypeScript")],
                            status="FUNCTIONAL DEMONSTRATION", motif="layers"),
     "wordpress-ecs": dict(acc="devops", cat="DEVOPS & CLOUD", title="WordPress on AWS ECS Fargate",
                           line="Containerised WordPress staging stack with keyless CI/CD from GitHub Actions.",
@@ -497,7 +497,7 @@ PROJECTS = {
 def motif(kind, x, y, t, c):
     o = []
     if kind == "layers":
-        for i, lab in enumerate(("React UI", "FastAPI", "SQLAlchemy", "SQLite")):
+        for i, lab in enumerate(("React UI", "FastAPI", "SQLAlchemy", "SQLite · Postgres")):
             yy = y + i * 30
             o.append(f'<rect x="{x}" y="{yy}" width="150" height="22" rx="6" fill="{c}" opacity="{0.10 + i * 0.07:.2f}" stroke="{c}" stroke-opacity=".5"/>')
             o.append(text(lab, x + 75, yy + 15, 10.5, t["text"], "mono500", "middle"))
@@ -633,7 +633,7 @@ def architecture(mode):
         ("Client", "blue", [("react", "React 19 + Vite"), ("typescript", "TypeScript"), ("tailwind", "Tailwind CSS")], "Axios API client"),
         ("API", "teal", [("fastapi", "FastAPI routers"), ("rest", "users · projects · tasks"), ("python", "CORS, status codes")], "17 REST endpoints"),
         ("Domain", "violet", [("pydantic", "Pydantic schemas"), ("python", "CRUD service layer"), ("rest", "validation, filters")], "soft delete, filtering"),
-        ("Data", "gold", [("sqlalchemy", "SQLAlchemy 2 ORM"), ("sqlite", "SQLite"), ("sql", "relational model")], "users > projects > tasks"),
+        ("Data", "gold", [("sqlalchemy", "SQLAlchemy 2 ORM"), ("postgresql", "SQLite or PostgreSQL"), ("sql", "Alembic migrations")], "users > projects > tasks"),
     ]
     cw, gap, y0 = 186, 18, 124
     x0 = (W - (4 * cw + 3 * gap)) / 2
@@ -661,9 +661,9 @@ def architecture(mode):
     b.append(f'<path d="M{_num(lx)} 66h16" stroke="{t["line"]}" stroke-width="2"/>' + text("request", lx + 22, 70, 10.5, t["muted"], "mono500"))
     lx2 = lx + 22 + tw("request", 10.5, "mono500") + 18
     b.append(f'<path d="M{_num(lx2)} 66h16" stroke="{t["line"]}" stroke-width="2" stroke-dasharray="3 3"/>' + text("response", lx2 + 22, 70, 10.5, t["muted"], "mono500"))
-    b.append(text("Local development stack. Next milestones: automated tests, Alembic migrations, PostgreSQL and a CI workflow.", 32, H - 24, 12, t["muted"]))
+    b.append(text("Tested in CI on SQLite and PostgreSQL 17, with a Docker Compose smoke test. Next milestone: authentication.", 32, H - 24, 12, t["muted"]))
     return svg(W, H, "".join(b), "TaskFlow Nexus architecture as implemented",
-               "React 19, Vite, TypeScript and Tailwind client calls a FastAPI API with users, projects and tasks routers (17 REST endpoints), which uses Pydantic schemas and a CRUD service layer over SQLAlchemy 2 and SQLite. Local development stack; tests, migrations, PostgreSQL and CI are next milestones.", REDUCED)
+               "React 19, Vite, TypeScript and Tailwind client calls a FastAPI API with users, projects and tasks routers (17 REST endpoints), which uses Pydantic schemas and a CRUD service layer over SQLAlchemy 2 on SQLite or PostgreSQL, with Alembic migrations. Tested in CI on SQLite and PostgreSQL 17, with a Docker Compose smoke test; authentication is the next milestone.", REDUCED)
 
 
 # --------------------------------------------------------------------------- 7. divider
