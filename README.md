@@ -46,7 +46,7 @@ I'm a Computer Science graduate (FAST-NUCES, 2024) with 4+ years of combined exp
 
 **Problem:** small teams need one place to track users, projects and tasks with clear status and priority.\
 **Approach:** FastAPI routers over a CRUD service layer, Pydantic request and response schemas, SQLAlchemy 2 models on SQLite, and a React 19 + TypeScript dashboard.\
-**Delivered:** create, update, filter and soft-delete flows across 17 endpoints; 48 pytest API tests on an isolated in-memory database; GitHub Actions CI for the API tests and the front-end build; a README with architecture and ER diagrams and a full endpoint table.\
+**Delivered:** create, update, filter and soft-delete flows across 17 endpoints; 48 pytest API tests on an isolated in-memory database; GitHub Actions CI for the API tests and the front-end build; a README with screenshots, architecture and ER diagrams and a full endpoint table.\
 **Next milestone:** Alembic migrations, a PostgreSQL option and authentication. · [Repository](https://github.com/s4ql4ind43m0n/taskflow-nexus)
 
 <a href="https://github.com/s4ql4ind43m0n/wordpress-ecs">
@@ -127,7 +127,7 @@ Commercial work is described at the level the public websites show. Client sourc
 - [x] pytest + TestClient suite (48 tests) and a GitHub Actions CI badge
 - [x] ERD, architecture diagram and API table in the README
 - [ ] Alembic migrations and a PostgreSQL option via Docker Compose
-- [ ] Screenshots in the README
+- [x] Screenshots in the README
 
 **Mercury Data Platform** · Functional demonstration
 - [x] Star schema DDL (9 dimensions, 4 facts), ADRs, data dictionary
